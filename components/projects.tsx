@@ -32,8 +32,7 @@ export function Projects() {
           </h2>
           <div className="mt-4 w-16 h-1 bg-primary mx-auto rounded-full" />
           <p className="mt-6 text-muted-foreground max-w-2xl mx-auto text-pretty">
-            Three selected projects, each linking to a dedicated case-study
-            page.
+            Selected projects, each linking to a dedicated case-study page.
           </p>
         </div>
 

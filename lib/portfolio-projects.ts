@@ -49,6 +49,48 @@ export type ProjectDetail = {
   };
   testingTasks?: string[];
   beforeAfterExamples?: { feature: string; before: string; after: string }[];
+  campuslyResearch?: {
+    team: string[];
+    researchReasons: string[];
+    coreActivities: string[];
+    problemStatement: string;
+    methods: { name: string; detail: string }[];
+    surveyFindings: string[];
+    interviewQuotes: { name: string; role: string; quote: string }[];
+    userInsights: { title: string; details: string[] }[];
+    personas: {
+      name: string;
+      age: number;
+      role: string;
+      characteristics: string[];
+      goals: string[];
+      challenges: string[];
+      painPoints: string[];
+    }[];
+    empathyMap: {
+      says: string[];
+      thinks: string[];
+      does: string[];
+      feels: string[];
+    };
+    journeys: {
+      title: string;
+      stages: {
+        name: string;
+        tasks: string[];
+        feeling: string;
+        opportunities: string[];
+      }[];
+    }[];
+    logbook: { date: string; activity: string }[];
+    probeKit: {
+      questionReasoning: string[];
+      howConducted: string;
+      insights: { title: string; detail: string; takeaway: string }[];
+      overallTakeaway: string;
+    };
+    userStories: { category: string; stories: string[] }[];
+  };
   icon?: LucideIcon;
 };
 
@@ -425,6 +467,652 @@ export const projectDetails: ProjectDetail[] = [
           "Expanded route cards that keep only the useful station and timing information visible.",
       },
     ],
+    icon: Smartphone,
+  },
+  {
+    slug: "campusly",
+    kind: "uiux",
+    title: "Campusly — College Committees & Events",
+    description:
+      "A research-led UX case study exploring how students and college committees discover events, coordinate activities, and stay informed.",
+    longDescription:
+      "Campusly began with research into the experiences of both event participants and committee members. Surveys, interviews, and probe kits revealed that event information, registrations, recruitment, room bookings, approvals, and updates are scattered across channels. The project translates those findings into a centralized campus event-management platform and a set of user stories for its core experiences.",
+    category: "UI/UX Case Study",
+    image: "/images/campusly/event discovery page 1.png",
+    tags: [
+      "UX Research",
+      "User Interviews",
+      "Google Forms",
+      "Probe Kits",
+      "Figma",
+      "Information Architecture",
+    ],
+    role: "UX Research & Design Team (Group 5)",
+    duration: "25 August – 30 October",
+    year: "Not specified in report",
+    challenge:
+      "Students rely on multiple channels for event updates, leading to confusion and missed information. Committee organizers struggle with scheduling conflicts, venue availability, approval processes, and event coordination.",
+    approach:
+      "Used Google Forms, interviews, and probe kits to understand the perspectives of students, applicants, committee members, and event coordinators. Synthesized the research into personas, journey maps, a problem statement, and user stories for a centralized campus platform.",
+    process: [
+      "Discussed the topic and features, then created and distributed Google Forms; collected responses from more than 40 participants.",
+      "Interviewed students and committee members and analyzed the communication, event, recruitment, and coordination challenges they described.",
+      "Created and distributed physical and digital probe kits to current and former committee members and event participants.",
+      "Synthesized findings into user insights, four personas, an empathy map, and student and committee-member journey maps.",
+      "Defined the problem statement, wrote user stories, mapped flows, and created the final prototype.",
+    ],
+    outcomes: [
+      "Identified scattered information, missed updates, event clashes, room availability, permission delays, and unclear recruitment as connected pain points.",
+      "Defined a centralized platform direction spanning event discovery, scheduling, venues, approvals, announcements, registration, and committee coordination.",
+      "Documented eight capability areas with 40 user stories to guide the prototype and future product work.",
+    ],
+    abstract:
+      "A research repository and UX case study about students’ and committee members’ experiences with college events and committee activities. It moves from mixed-methods research to a problem statement, user journeys, and a prototype for a centralized campus event-management platform.",
+    architecture:
+      "The proposed platform brings student-facing event discovery, event information, recruitment, registration, and notifications together with committee-facing schedules, task coordination, room bookings, and permission workflows.",
+    results: [
+      "More than 40 Google Forms responses were collected.",
+      "Survey respondents included previously active committee members (35%), current committee members (32.5%), and people who had never been part of a committee (32.5%).",
+      "Research synthesis produced four personas, two journey maps, eight key probe-kit insights, and 40 user stories across eight categories.",
+    ],
+    metrics: [
+      { name: "Google Forms responses", value: "40+" },
+      { name: "Committee experience in survey", value: "35% previous · 32.5% current · 32.5% never" },
+      { name: "User stories", value: "40 across 8 capability areas" },
+    ],
+    references: [
+      "Research Sources Drive: https://drive.google.com/drive/folders/1YiSpWhLhNuLQdscu4y0bGSoQVAXa0joD?usp=sharing",
+      "Research repository and final prototype documentation supplied with the project.",
+    ],
+    images: [
+      "/images/campusly/event discovery page 1.png",
+      "/images/campusly/event discovery page 2.png",
+      "/images/campusly/event details page 1.png",
+      "/images/campusly/event details page 2.png",
+      "/images/campusly/committees page 1.png",
+      "/images/campusly/committees page 2.png",
+      "/images/campusly/recruitment page 1.png",
+      "/images/campusly/recruitment page 2.png",
+      "/images/campusly/passes and registrations page 1.png",
+      "/images/campusly/passes and registrations page 2.png",
+      "/images/campusly/rooms and approvals page 1.png",
+      "/images/campusly/rooms and approvals page 2.png",
+      "/images/campusly/notifications page 1.png",
+      "/images/campusly/notifications page 2.png",
+      "/images/campusly/access and profile page 1.png",
+      "/images/campusly/access and profile page 2.png",
+    ],
+    campuslyResearch: {
+      team: [
+        "Heet Kothari",
+        "Krish Sodhi",
+        "Preksha Salvi",
+        "Sania Rakhangi",
+        "Tanish Rane",
+        "Vikram Pimparikar",
+      ],
+      researchReasons: [
+        "College committees are familiar and relevant to the team’s campus experience.",
+        "The team had observed committee-related activities and wanted to validate those observations through research.",
+        "Understand how students discover, register for, and keep track of events.",
+        "Understand how committees coordinate events, rooms, permissions, and communication.",
+        "Understand how students discover opportunities and interact with committees.",
+      ],
+      coreActivities: [
+        "Discover events and recruitment opportunities.",
+        "Track announcements, dates, and deadlines.",
+        "Register for events and make payments.",
+        "Find team members and participate.",
+        "Coordinate dates, classrooms, permissions, and teams.",
+      ],
+      problemStatement:
+        "Develop a centralized platform that streamlines campus event management by integrating event discovery, scheduling, venue availability, approval workflows, announcements, registrations, and committee coordination into a single, accessible system—improving communication, reducing organizational conflicts, and increasing student participation.",
+      methods: [
+        {
+          name: "Google Forms",
+          detail:
+            "Collected more than 40 responses about event discovery, committee activities, communication, scheduling, and organization. The sample included people who were previously on a committee (35%), currently on a committee (32.5%), and never on a committee (32.5%).",
+        },
+        {
+          name: "Interviews",
+          detail:
+            "Spoke with colleagues, including committee leaders and participants in major college events, to understand challenges affecting both students and organizers.",
+        },
+        {
+          name: "Probe kits",
+          detail:
+            "Shared structured probe-kit handbooks with current and former committee members and event participants. Physical handbooks and digital PDFs supported written observations, notes, and reflections.",
+        },
+      ],
+      surveyFindings: [
+        "More than 40 responses were received; most respondents reported difficulty with centralized event information, communication, and scheduling.",
+        "Respondents reported difficulty finding out about committee events and recruitment or interview processes.",
+        "The survey asked about the need for a live event timetable, missed updates in WhatsApp groups, and clashes between committee event dates.",
+        "Committee-related challenges included reserving event dates, finding unreserved rooms, obtaining permissions, and coordinating with other committees.",
+        "Responses repeatedly raised WhatsApp messages getting lost, room availability, permission delays, transparency, and the need for a centralized platform or tracker.",
+      ],
+      interviewQuotes: [
+        {
+          name: "Shrijan Pal",
+          role: "Marketing Head, CSI S.P.I.T.",
+          quote:
+            "There is a severe issue of communication between college and committee leading to clashes in event dates and rooms.",
+        },
+        {
+          name: "Anushka Suvarna",
+          role: "Former Chairperson, Spark S.P.I.T.",
+          quote:
+            "The event participants constantly bombard our chats with doubts even when we are not the one handling the event.",
+        },
+        {
+          name: "Aarya Rajwade",
+          role: "Participant in major college events",
+          quote:
+            "It is very difficult to find the important event messages in the heap of group chats.",
+        },
+      ],
+      userInsights: [
+        {
+          title: "Communication & Updates",
+          details: [
+            "Important updates can get lost in WhatsApp groups and information is spread across channels.",
+            "Students may miss announcements, reminders, or last-minute changes and struggle to identify the latest information.",
+            "Students want clearer, timely, and consistent updates.",
+          ],
+        },
+        {
+          title: "Information & Communication",
+          details: [
+            "Event details, schedules, and registration links can be difficult to find.",
+            "Students can have difficulty resolving event questions and tracking events across the college.",
+          ],
+        },
+        {
+          title: "Event & Committee Coordination",
+          details: [
+            "Events can clash and coordinating dates and timelines across committees is difficult.",
+            "Committee members need ways to coordinate schedules, track event tasks, and manage delays and time.",
+          ],
+        },
+        {
+          title: "Recruitment & Transparency",
+          details: [
+            "Recruitment and interview processes can be difficult to understand or follow.",
+            "Students want clear procedures and timelines; some respondents called for fairer, more transparent selection.",
+          ],
+        },
+        {
+          title: "Rooms & Permissions",
+          details: [
+            "Finding available classrooms and obtaining permissions can take time.",
+            "Committee members want easier coordination for rooms and approvals.",
+          ],
+        },
+      ],
+      personas: [
+        {
+          name: "Aarav Shah",
+          age: 20,
+          role: "Undergraduate student · Event participant / attendee",
+          characteristics: [
+            "Frequently attends college events.",
+            "Uses WhatsApp for updates.",
+            "Prefers quick and clear information.",
+          ],
+          goals: [
+            "Find upcoming events easily.",
+            "Access registration links quickly.",
+            "Get timely updates.",
+          ],
+          challenges: [
+            "Missed announcements.",
+            "Unclear event details.",
+            "Too many communication channels.",
+          ],
+          painPoints: [
+            "Information is scattered across WhatsApp groups.",
+            "Registration links are difficult to find.",
+            "Important updates can be missed.",
+          ],
+        },
+        {
+          name: "Riya Mehta",
+          age: 19,
+          role: "Undergraduate student · Committee applicant",
+          characteristics: [
+            "Interested in joining college committees.",
+            "Actively looks for opportunities.",
+            "Has little previous committee experience.",
+          ],
+          goals: [
+            "Find recruitment information.",
+            "Understand the interview process.",
+            "Know application deadlines.",
+          ],
+          challenges: [
+            "Recruitment information is scattered.",
+            "The interview process may be unclear.",
+            "Official information is difficult to find.",
+          ],
+          painPoints: [
+            "Missed recruitment announcements.",
+            "Lack of clarity about selection.",
+            "Difficulty finding committee information.",
+          ],
+        },
+        {
+          name: "Kabir Patel",
+          age: 21,
+          role: "Undergraduate student · Committee member",
+          characteristics: [
+            "Actively involved in a committee.",
+            "Works with multiple team members.",
+            "Balances academics and committee work.",
+          ],
+          goals: [
+            "Coordinate with teammates.",
+            "Track tasks and deadlines.",
+            "Communicate important updates.",
+          ],
+          challenges: [
+            "Managing multiple tasks.",
+            "Information is spread across chats.",
+            "Coordination between teams.",
+          ],
+          painPoints: [
+            "Missed updates.",
+            "Event-date clashes.",
+            "Difficulty tracking tasks.",
+          ],
+        },
+        {
+          name: "Neelam Gupta",
+          age: 21,
+          role: "Undergraduate student · Event coordinator / core member",
+          characteristics: [
+            "Handles major committee responsibilities.",
+            "Coordinates multiple teams.",
+            "Deals with rooms and permissions.",
+          ],
+          goals: [
+            "Manage event schedules.",
+            "Check room availability.",
+            "Track permissions and tasks.",
+          ],
+          challenges: [
+            "Events can clash.",
+            "Permission delays.",
+            "Managing multiple teams.",
+          ],
+          painPoints: [
+            "No common event timeline.",
+            "Room availability issues.",
+            "Too much coordination.",
+          ],
+        },
+      ],
+      empathyMap: {
+        says: [
+          "Updates get lost in WhatsApp.",
+          "Event details should be clearer.",
+          "Information should be easier to find.",
+          "There should be a common place for updates.",
+        ],
+        thinks: [
+          "Where can I find all the information?",
+          "Did I miss an important update?",
+          "Where is the registration link?",
+          "Whom should I contact for doubts?",
+        ],
+        does: [
+          "Checks WhatsApp groups.",
+          "Searches for event information.",
+          "Looks for registration links.",
+          "Contacts committee members.",
+        ],
+        feels: [
+          "Confused by scattered information.",
+          "Frustrated by missed updates.",
+          "Uncertain about event details.",
+          "Worried about missing information.",
+        ],
+      },
+      journeys: [
+        {
+          title: "Committee Member Journey",
+          stages: [
+            {
+              name: "Plan Event",
+              tasks: [
+                "Decide the event idea.",
+                "Fix requirements.",
+                "Set a tentative date.",
+              ],
+              feeling: "“Where do we start?” Excited but unsure about planning.",
+              opportunities: [
+                "Central event-planning system.",
+                "Clear event guidelines.",
+              ],
+            },
+            {
+              name: "Coordinate Team",
+              tasks: [
+                "Assign responsibilities.",
+                "Find volunteers.",
+                "Coordinate with other committees.",
+              ],
+              feeling: "“Who’s handling what?” Stressed when responsibilities are unclear.",
+              opportunities: [
+                "Shared task and role management.",
+                "Easy team coordination.",
+              ],
+            },
+            {
+              name: "Book Venue & Date",
+              tasks: [
+                "Check room availability.",
+                "Get permissions.",
+                "Avoid event clashes.",
+              ],
+              feeling: "“Is this date even free?” Frustrated by permissions and clashes.",
+              opportunities: [
+                "Live room availability.",
+                "Centralized event calendar.",
+                "Clash detection.",
+              ],
+            },
+            {
+              name: "Promote & Manage Registrations",
+              tasks: [
+                "Share event details.",
+                "Track registrations.",
+                "Answer student queries.",
+              ],
+              feeling: "“Are students getting the updates?” Concerned about reach and registrations.",
+              opportunities: [
+                "One platform for announcements and registration.",
+                "Automated reminders.",
+                "Participant and event dashboard.",
+              ],
+            },
+            {
+              name: "Conduct Event",
+              tasks: [
+                "Manage participants.",
+                "Handle logistics.",
+                "Ensure the event runs smoothly.",
+              ],
+              feeling: "“Hope everything goes smoothly!” Excited but under pressure.",
+              opportunities: ["Real-time updates and support."],
+            },
+            {
+              name: "Wrap Up",
+              tasks: [
+                "Collect feedback.",
+                "Submit reports.",
+                "Close pending tasks.",
+              ],
+              feeling: "“Finally, it’s done!” Relieved after completing the event.",
+              opportunities: [
+                "Digital feedback collection.",
+                "Easy report submission.",
+              ],
+            },
+          ],
+        },
+        {
+          title: "Student Journey",
+          stages: [
+            {
+              name: "Explore Events",
+              tasks: [
+                "Receive a notification when a new event is listed.",
+                "Explore upcoming events.",
+                "Browse events by committee.",
+              ],
+              feeling: "Curious and excited to discover new events.",
+              opportunities: [
+                "Centralized list of all committee events.",
+                "Notifications for newly listed events.",
+              ],
+            },
+            {
+              name: "View Event Details",
+              tasks: [
+                "View the event description.",
+                "Check date, time, and venue.",
+                "Check eligibility and requirements.",
+              ],
+              feeling: "Interested but uncertain if details are unclear.",
+              opportunities: [
+                "All event information in one place.",
+                "Clear date, venue, and requirements.",
+              ],
+            },
+            {
+              name: "Register & Pay",
+              tasks: [
+                "Fill and submit the registration form.",
+                "Make payment if required.",
+              ],
+              feeling: "Excited to join but anxious about the process.",
+              opportunities: ["Simple registration and easy, secure payment."],
+            },
+            {
+              name: "Find Team Members",
+              tasks: [
+                "Search for interested students.",
+                "Find teammates.",
+                "Connect with team members.",
+              ],
+              feeling: "Hopeful but frustrated if finding teammates is difficult.",
+              opportunities: [
+                "Find students interested in the same event.",
+                "Team-formation support.",
+              ],
+            },
+            {
+              name: "Track Events & Deadlines",
+              tasks: [
+                "Track event dates and registration deadlines.",
+                "Receive reminders and event updates.",
+              ],
+              feeling: "Anxious and overwhelmed about missing updates or deadlines.",
+              opportunities: [
+                "Event and deadline reminders.",
+                "Centralized notifications.",
+                "Highlight important updates.",
+              ],
+            },
+          ],
+        },
+      ],
+      logbook: [
+        { date: "25 August", activity: "Topic and feature discussion." },
+        { date: "4 September", activity: "Google Forms creation." },
+        {
+          date: "4–19 September",
+          activity: "Google Forms response collection.",
+        },
+        { date: "11–19 September", activity: "Conducted interviews." },
+        {
+          date: "20 September",
+          activity: "Prepared the presentation for Research Repository submission.",
+        },
+        {
+          date: "22 September–1 October",
+          activity: "Probe-kit creation.",
+        },
+        {
+          date: "5–9 October",
+          activity: "Probe-kit response collection.",
+        },
+        {
+          date: "10 October",
+          activity: "Probe-kit response analysis and presentation.",
+        },
+        {
+          date: "11–13 October",
+          activity: "Problem statement and response-analysis discussion.",
+        },
+        { date: "15 October", activity: "User stories." },
+        {
+          date: "26–30 October",
+          activity: "Flow charts and final prototype.",
+        },
+      ],
+      probeKit: {
+        questionReasoning: [
+          "Introduction page: understand each student’s personality and interests, including whether they were more inclined toward academic events or events for enjoyment.",
+          "Student-focused pages (2–5): understand students’ perspectives on committee activities and their frustrations; drawing activities were intended to reveal underlying feelings and experiences.",
+          "Committee-focused pages (6–7): understand problems committee members had experienced during their committee work.",
+        ],
+        howConducted:
+          "Probe-kit handbooks were distributed to current and former committee members and event participants. Digital PDF versions were shared with people who could not get a physical copy; they could annotate the PDFs on a tablet and record observations and notes.",
+        insights: [
+          {
+            title: "Information is scattered across multiple channels",
+            detail:
+              "Students use WhatsApp, Instagram, class announcements, friends, and committee members for event updates.",
+            takeaway:
+              "Important information can be missed when it is shared across different platforms.",
+          },
+          {
+            title: "Attending an event involves multiple steps",
+            detail:
+              "Students check event details, discuss with friends, register, coordinate with a team, and track updates before attending.",
+            takeaway:
+              "Discovering an event does not automatically lead to attendance; students make several decisions along the way.",
+          },
+          {
+            title: "Finding a team and tracking updates is challenging",
+            detail:
+              "Participants described difficulties finding team members and keeping track of event updates.",
+            takeaway:
+              "Students need better ways to coordinate with teammates and stay informed consistently.",
+          },
+          {
+            title: "Students rely on personal methods to remember events",
+            detail:
+              "Participants save posters, pin messages, set reminders, and ask friends.",
+            takeaway:
+              "Receiving an update and remembering it are different challenges; students create their own tracking methods.",
+          },
+          {
+            title: "Practical information on posters matters",
+            detail:
+              "Students look for dates, times, venues, schedules, and registration information when deciding whether to attend.",
+            takeaway:
+              "Posters support decision-making, not just awareness. Complete information reduces the need to ask around.",
+          },
+          {
+            title: "A memorable event includes more than the main performance",
+            detail:
+              "Participants suggested giveaways, music, games, stalls, themes, smooth registration, and better event management.",
+            takeaway:
+              "Students value interactive activities, engagement opportunities, and a well-organized experience.",
+          },
+          {
+            title: "Organizing events involves many dependencies",
+            detail:
+              "Room cancellations, event clashes, team coordination, communication, escalation, and backup planning affect event organization.",
+            takeaway:
+              "Event organizing requires coordination across teams, faculty, and multiple approval channels.",
+          },
+          {
+            title: "Permissions, promotion, and room availability are major challenges",
+            detail:
+              "Participants highlighted permissions, promotion, team coordination, and room bookings as difficulties.",
+            takeaway:
+              "Organizing challenges are interconnected and depend on approvals, availability, and coordination.",
+          },
+        ],
+        overallTakeaway:
+          "The student event experience extends beyond attending the event itself. It includes discovering information, evaluating event details, coordinating with others, registering, tracking updates, and managing organizational dependencies.",
+      },
+      userStories: [
+        {
+          category: "Event Discovery",
+          stories: [
+            "As a student, I want to view all upcoming college events so that I can discover events of interest.",
+            "As a student, I want to filter events by category so that I can find relevant events quickly.",
+            "As a student, I want to view event categories and upcoming activities so that I can explore campus opportunities.",
+            "As a student, I want to search events by name so that I can quickly find a specific event.",
+            "As a student, I want to bookmark or save events of interest so that I can easily access them later.",
+          ],
+        },
+        {
+          category: "Event Information",
+          stories: [
+            "As a student, I want to view event details so that I can decide whether to attend.",
+            "As a student, I want to view dates, timings, venues, and fees so that I can plan accordingly.",
+            "As a student, I want to find registration links easily so that I can complete registration.",
+            "As a student, I want to access event FAQs so that I can resolve my doubts.",
+            "As a student, I want to view speaker and guest details so that I know who will be presenting at the event.",
+          ],
+        },
+        {
+          category: "Event & Committee Coordination",
+          stories: [
+            "As a committee member, I want to view other committees’ schedules so that I can avoid event clashes.",
+            "As a committee member, I want to manage event deadlines so that tasks are completed on time.",
+            "As a committee member, I want to assign tasks to team members so that responsibilities are clear.",
+            "As a committee member, I want to track task progress so that I can monitor event preparation.",
+            "As a committee member, I want to share event resources and files with team members so that everyone has access to necessary materials.",
+          ],
+        },
+        {
+          category: "Recruitment & Transparency",
+          stories: [
+            "As a student, I want to view recruitment procedures so that I understand how to apply.",
+            "As an applicant, I want to understand selection criteria so that I know how recruitment works.",
+            "As a student, I want to know recruitment timelines so that I can apply before deadlines.",
+            "As an applicant, I want clear recruitment instructions so that I can complete the process correctly.",
+            "As an applicant, I want to track my recruitment application status so that I know where I am in the selection process.",
+          ],
+        },
+        {
+          category: "Rooms & Permissions",
+          stories: [
+            "As a committee member, I want to check room availability so that I can choose a suitable venue.",
+            "As a committee member, I want to submit permission requests so that I can obtain approvals.",
+            "As a committee member, I want to track approval status so that I know whether an event is approved.",
+            "As a committee member, I want to receive booking updates so that I can plan event logistics.",
+            "As a committee member, I want to cancel or modify an existing room reservation so that unused venues are released for others.",
+          ],
+        },
+        {
+          category: "Notifications",
+          stories: [
+            "As a student, I want to receive event announcements so that I stay informed.",
+            "As a student, I want to receive reminders so that I do not miss events.",
+            "As a committee member, I want to send last-minute updates so that participants know about changes.",
+            "As a student, I want to view the latest event updates so that I can rely on accurate information.",
+            "As a student, I want to customize my notification preferences so that I only receive alerts for topics I care about.",
+          ],
+        },
+        {
+          category: "Login & Profile",
+          stories: [
+            "As a user, I want to log in securely so that I can access the platform.",
+            "As a user, I want to update my profile so that my information remains accurate.",
+            "As an organizer, I want role-based access so that only authorized users manage committee features.",
+            "As a user, I want to reset my password so that I can recover account access.",
+            "As a user, I want to upload a profile picture so that other members and organizers can recognize me easily.",
+          ],
+        },
+        {
+          category: "Registration & Feedback",
+          stories: [
+            "As a student, I want to register for events online so that I can participate.",
+            "As a student, I want to view my registered events so that I can track my participation.",
+            "As a student, I want to submit feedback after an event so that organizers can improve future events.",
+            "As an organizer, I want to review feedback so that I can identify areas for improvement.",
+            "As a student, I want to cancel my event registration so that my spot can be freed up for other students on the waiting list.",
+          ],
+        },
+      ],
+    },
     icon: Smartphone,
   },
 ];

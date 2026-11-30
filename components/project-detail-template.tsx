@@ -102,6 +102,33 @@ function figureNote(project: ProjectDetail, image: string) {
     }
   }
 
+  if (project.slug === "campusly") {
+    if (name.includes("event discovery")) {
+      return "Proposed event-discovery screens for browsing campus activities and finding events of interest.";
+    }
+    if (name.includes("event details")) {
+      return "Proposed event-information screens for reviewing event details before registering.";
+    }
+    if (name.includes("committees")) {
+      return "Committee-facing screens for coordinating committee information and activities.";
+    }
+    if (name.includes("recruitment")) {
+      return "Recruitment screens for making committee opportunities and application information easier to find.";
+    }
+    if (name.includes("passes and registrations")) {
+      return "Registration and pass screens for students participating in campus events.";
+    }
+    if (name.includes("rooms and approvals")) {
+      return "Room-booking and approval screens for committee event coordination.";
+    }
+    if (name.includes("notifications")) {
+      return "Notification screens for announcements, reminders, and event updates.";
+    }
+    if (name.includes("access and profile")) {
+      return "Account-access and profile screens for users of the proposed platform.";
+    }
+  }
+
   return "This visual supports the project narrative and shows the artifact described in the case-study documentation.";
 }
 
@@ -141,6 +168,49 @@ function Page({
       <div className="pointer-events-none absolute inset-x-8 top-7 h-px bg-primary/20" />
       <div className="pointer-events-none absolute inset-x-8 bottom-7 h-px bg-primary/15" />
       <div className="relative z-10">{children}</div>
+    </div>
+  );
+}
+
+function CampuslyGallery({ figures }: { figures: Figure[] }) {
+  return (
+    <div className="mt-10">
+      <Page className="rounded-sm">
+        <h2 className="font-heading text-2xl font-semibold text-foreground">
+          Campusly Prototype Screens
+        </h2>
+        <p className="mt-3 leading-7 text-muted-foreground">
+          Screens from the proposed student and committee experiences, covering
+          event discovery, event details, committees, recruitment, registration,
+          rooms and approvals, notifications, and account access.
+        </p>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+          {figures.map((figure) => (
+            <article
+              key={figure.image}
+              className="overflow-hidden rounded-sm border border-border bg-card/40"
+            >
+              <div className="relative aspect-[4/3] bg-background">
+                <Image
+                  src={figure.image}
+                  alt={figure.title}
+                  fill
+                  sizes="(min-width: 896px) 400px, 100vw"
+                  className="object-contain p-2"
+                />
+              </div>
+              <div className="p-4">
+                <h3 className="font-heading font-semibold text-foreground">
+                  {figure.title.replace(/\b\w/g, (letter) => letter.toUpperCase())}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {figure.note}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Page>
     </div>
   );
 }
@@ -1297,6 +1367,385 @@ function MIndicatorContent({ project }: { project: ProjectDetail }) {
   );
 }
 
+function CampuslyContent({ project }: { project: ProjectDetail }) {
+  const research = project.campuslyResearch;
+
+  if (!research) {
+    return null;
+  }
+
+  return (
+    <div className="mt-10 space-y-6">
+      <Page className="rounded-sm">
+        <h2 className="font-heading text-2xl font-semibold text-foreground">
+          Project Team & Research Focus
+        </h2>
+        <p className="mt-3 leading-7 text-muted-foreground">
+          This Group 5 project investigates students’ and committee members’
+          experiences of college events. The topic was chosen because
+          committees are a familiar part of campus life, the team had observed
+          related challenges, and research could validate those observations.
+          It considers both how students discover and register for events and
+          how committee members coordinate events, rooms, permissions, and
+          communication.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-2">
+          {research.team.map((member) => (
+            <span
+              key={member}
+              className="rounded-sm border border-border bg-card/50 px-3 py-2 text-sm text-foreground"
+            >
+              {member}
+            </span>
+          ))}
+        </div>
+      </Page>
+
+      <Page className="rounded-sm">
+        <h2 className="font-heading text-2xl font-semibold text-foreground">
+          Research Methods & Findings
+        </h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          {research.methods.map((method) => (
+            <div
+              key={method.name}
+              className="rounded-sm border border-border bg-card/45 p-4"
+            >
+              <h3 className="font-heading font-semibold text-foreground">
+                {method.name}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                {method.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+        <h3 className="mt-8 font-heading text-lg font-semibold text-foreground">
+          Why this topic?
+        </h3>
+        <ul className="mt-3 space-y-3 text-muted-foreground">
+          {research.researchReasons.map((reason) => (
+            <li key={reason} className="flex gap-3">
+              <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
+              <span>{reason}</span>
+            </li>
+          ))}
+        </ul>
+        <h3 className="mt-8 font-heading text-lg font-semibold text-foreground">
+          Core campus activities
+        </h3>
+        <ul className="mt-3 space-y-3 text-muted-foreground">
+          {research.coreActivities.map((activity) => (
+            <li key={activity} className="flex gap-3">
+              <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
+              <span>{activity}</span>
+            </li>
+          ))}
+        </ul>
+        <h3 className="mt-8 font-heading text-lg font-semibold text-foreground">
+          Survey signals
+        </h3>
+        <ul className="mt-3 space-y-3 text-muted-foreground">
+          {research.surveyFindings.map((finding) => (
+            <li key={finding} className="flex gap-3">
+              <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
+              <span>{finding}</span>
+            </li>
+          ))}
+        </ul>
+      </Page>
+
+      <Page className="rounded-sm">
+        <h2 className="font-heading text-2xl font-semibold text-foreground">
+          Problem Statement
+        </h2>
+        <p className="mt-4 leading-7 text-foreground">
+          {research.problemStatement}
+        </p>
+        <p className="mt-4 leading-7 text-muted-foreground">
+          The problem was formulated from Google Forms, probe kits, and
+          interviews: students rely on multiple channels for event updates,
+          leading to confusion and missed information, while committee
+          organizers struggle with scheduling conflicts, venue availability,
+          approval processes, and event coordination.
+        </p>
+      </Page>
+
+      <Page className="rounded-sm">
+        <h2 className="font-heading text-2xl font-semibold text-foreground">
+          Interview Voices
+        </h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          {research.interviewQuotes.map((interview) => (
+            <figure
+              key={interview.name}
+              className="rounded-sm border border-border bg-card/45 p-5"
+            >
+              <blockquote className="leading-7 text-foreground">
+                “{interview.quote}”
+              </blockquote>
+              <figcaption className="mt-4 border-t border-border pt-3">
+                <p className="font-medium text-foreground">{interview.name}</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {interview.role}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </Page>
+
+      <Page className="rounded-sm">
+        <h2 className="font-heading text-2xl font-semibold text-foreground">
+          User Insights
+        </h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          {research.userInsights.map((insight) => (
+            <section
+              key={insight.title}
+              className="rounded-sm border border-border bg-card/45 p-5"
+            >
+              <h3 className="font-heading font-semibold text-primary">
+                {insight.title}
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm leading-6 text-muted-foreground">
+                {insight.details.map((detail) => (
+                  <li key={detail} className="flex gap-3">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/70" />
+                    <span>{detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </Page>
+
+      <Page className="rounded-sm">
+        <h2 className="font-heading text-2xl font-semibold text-foreground">
+          User Personas
+        </h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          {research.personas.map((persona) => {
+            const sections = [
+              {
+                label: "Personal characteristics",
+                items: persona.characteristics,
+              },
+              { label: "Goals and needs", items: persona.goals },
+              { label: "Challenges", items: persona.challenges },
+              { label: "Pain points", items: persona.painPoints },
+            ];
+
+            return (
+              <article
+                key={persona.name}
+                className="rounded-sm border border-border bg-card/45 p-5"
+              >
+                <h3 className="font-heading text-lg font-semibold text-foreground">
+                  {persona.name}, {persona.age}
+                </h3>
+                <p className="mt-1 text-sm text-primary">{persona.role}</p>
+                {sections.map((section) => (
+                  <div key={section.label} className="mt-4">
+                    <h4 className="font-mono text-xs uppercase tracking-wide text-primary">
+                      {section.label}
+                    </h4>
+                    <ul className="mt-2 space-y-1 text-sm leading-6 text-muted-foreground">
+                      {section.items.map((item) => (
+                        <li key={item}>• {item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </article>
+            );
+          })}
+        </div>
+      </Page>
+
+      <Page className="rounded-sm">
+        <h2 className="font-heading text-2xl font-semibold text-foreground">
+          Empathy Map
+        </h2>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          {(
+            [
+              ["Says", research.empathyMap.says],
+              ["Thinks", research.empathyMap.thinks],
+              ["Does", research.empathyMap.does],
+              ["Feels", research.empathyMap.feels],
+            ] as const
+          ).map(([label, items]) => (
+            <section
+              key={label}
+              className="rounded-sm border border-border bg-card/45 p-5"
+            >
+              <h3 className="font-mono text-xs uppercase tracking-wide text-primary">
+                {label}
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm leading-6 text-muted-foreground">
+                {items.map((item) => (
+                  <li key={item}>“{item}”</li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </Page>
+
+      <Page className="rounded-sm">
+        <h2 className="font-heading text-2xl font-semibold text-foreground">
+          User Journey Maps
+        </h2>
+        <div className="mt-5 space-y-8">
+          {research.journeys.map((journey) => (
+            <section key={journey.title}>
+              <h3 className="font-heading text-lg font-semibold text-primary">
+                {journey.title}
+              </h3>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {journey.stages.map((stage, index) => (
+                  <article
+                    key={stage.name}
+                    className="rounded-sm border border-border bg-card/45 p-4"
+                  >
+                    <p className="font-mono text-xs uppercase tracking-wide text-primary">
+                      {String(index + 1).padStart(2, "0")} / {stage.name}
+                    </p>
+                    <h4 className="mt-4 font-medium text-foreground">
+                      Tasks
+                    </h4>
+                    <ul className="mt-2 space-y-1 text-sm leading-6 text-muted-foreground">
+                      {stage.tasks.map((task) => (
+                        <li key={task}>• {task}</li>
+                      ))}
+                    </ul>
+                    <h4 className="mt-4 font-medium text-foreground">
+                      Feeling
+                    </h4>
+                    <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                      {stage.feeling}
+                    </p>
+                    <h4 className="mt-4 font-medium text-foreground">
+                      Opportunities
+                    </h4>
+                    <ul className="mt-2 space-y-1 text-sm leading-6 text-muted-foreground">
+                      {stage.opportunities.map((opportunity) => (
+                        <li key={opportunity}>• {opportunity}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </Page>
+
+      <Page className="rounded-sm">
+        <h2 className="font-heading text-2xl font-semibold text-foreground">
+          Probe Kit: Method & Key Insights
+        </h2>
+        <h3 className="mt-5 font-heading text-lg font-semibold text-foreground">
+          Reasoning behind the questions
+        </h3>
+        <ul className="mt-3 space-y-3 text-muted-foreground">
+          {research.probeKit.questionReasoning.map((reason) => (
+            <li key={reason} className="flex gap-3">
+              <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
+              <span>{reason}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 leading-7 text-muted-foreground">
+          {research.probeKit.howConducted}
+        </p>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {research.probeKit.insights.map((insight, index) => (
+            <article
+              key={insight.title}
+              className="rounded-sm border border-border bg-card/45 p-5"
+            >
+              <p className="font-mono text-xs uppercase tracking-wide text-primary">
+                {String(index + 1).padStart(2, "0")}
+              </p>
+              <h3 className="mt-2 font-heading font-semibold text-foreground">
+                {insight.title}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                {insight.detail}
+              </p>
+              <p className="mt-3 border-t border-border pt-3 text-sm leading-6 text-foreground">
+                <span className="font-medium text-primary">Insight: </span>
+                {insight.takeaway}
+              </p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-6 border-l-2 border-primary pl-4 leading-7 text-foreground">
+          <span className="font-medium text-primary">Overall takeaway: </span>
+          {research.probeKit.overallTakeaway}
+        </p>
+      </Page>
+
+      <Page className="rounded-sm">
+        <h2 className="font-heading text-2xl font-semibold text-foreground">
+          Research Logbook
+        </h2>
+        <div className="mt-5 space-y-3">
+          {research.logbook.map((entry) => (
+            <div
+              key={`${entry.date}-${entry.activity}`}
+              className="grid gap-1 rounded-sm border border-border bg-card/45 p-4 sm:grid-cols-[170px_1fr] sm:gap-4"
+            >
+              <p className="font-mono text-xs uppercase tracking-wide text-primary">
+                {entry.date}
+              </p>
+              <p className="text-sm leading-6 text-muted-foreground">
+                {entry.activity}
+              </p>
+            </div>
+          ))}
+        </div>
+      </Page>
+
+      <Page className="rounded-sm">
+        <h2 className="font-heading text-2xl font-semibold text-foreground">
+          Product User Stories
+        </h2>
+        <p className="mt-3 leading-7 text-muted-foreground">
+          The report defines the following requirements across eight areas.
+          These are user stories guiding the proposed experience, not claims
+          that each capability is implemented in the prototype.
+        </p>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          {research.userStories.map((group) => (
+            <section
+              key={group.category}
+              className="rounded-sm border border-border bg-card/45 p-5"
+            >
+              <h3 className="font-heading font-semibold text-primary">
+                {group.category}
+              </h3>
+              <ol className="mt-3 space-y-3 text-sm leading-6 text-muted-foreground">
+                {group.stories.map((story, index) => (
+                  <li key={story} className="flex gap-3">
+                    <span className="font-mono text-xs text-primary">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{story}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+      </Page>
+    </div>
+  );
+}
+
 // ─── Main Template ────────────────────────────────────────────────────────────
 
 export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
@@ -1472,7 +1921,9 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
           </div>
 
           {/* Figures */}
-          {figures.length > 0 ? (
+          {project.slug === "campusly" ? (
+            <CampuslyGallery figures={figures} />
+          ) : figures.length > 0 ? (
             <div className="mt-10 space-y-6">
               {figures.map((figure, index) => (
                 <Page key={figure.image} className="rounded-sm">
@@ -1506,6 +1957,9 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
           {project.slug === "sketch-to-face-generation" && <SketchContent />}
           {project.slug === "m-indicator-redesign" && (
             <MIndicatorContent project={project} />
+          )}
+          {project.slug === "campusly" && (
+            <CampuslyContent project={project} />
           )}
 
           {/* References */}
